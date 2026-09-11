@@ -6,8 +6,8 @@
   }
   
   .intro-nosotros {
-    max-width: 800px;
-    margin: 0 auto 4rem;
+    max-width: 100%; /* usa el ancho del contenedor global del sitio */
+    margin: 0 0 4rem;
     text-align: left;
   }
   
@@ -40,10 +40,8 @@
   .cards-abogados {
     display: flex;
     gap: 1rem;
-    columns: 2;
     flex-wrap: wrap;
     justify-content: center;
-  
   }
   
   .card-abogado {
@@ -51,9 +49,9 @@
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     overflow: hidden;
-    width: 48%;
+    flex: 0 1 calc(50% - 0.5rem); /* dos columnas con el gap de 1rem */
+    min-width: 18rem;
     text-align: left;
-    
   }
   
   .card-abogado img {
@@ -85,21 +83,21 @@
     line-height: 1.5;
   }
   
-  /* Responsive */
-  @media (max-width: 768px) {
+/* Responsive */
+@media (max-width: 768px) {
     .intro-nosotros {
-      padding: 0 1.5rem;
+      padding: 0; /* el padding lateral ya lo aporta el contenedor global */
     }
     .intro-nosotros h2 {
       font-family: "Montserrat", serif;
       font-size: 2rem;
     }
     .nosotros-minimal {
-      padding: inherit 0; 
+      padding: 3rem 0;
     }
     .card-abogado{
-      width: 100%;
-      max-width: 100%!;
+      flex: 1 1 100%;
+      max-width: 100% !important;
     }
     .cards-abogados {
       width: 100%;

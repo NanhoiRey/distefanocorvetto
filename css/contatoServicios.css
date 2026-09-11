@@ -1,11 +1,3 @@
-:root {
-    --negro: #1c1c1cff;
-    --gris: #daddd8ff;
-    --hueso: #ecebe4ff;
-    --claro: #eef0f2ff;
-    --blanco: #fafaffff;
-    }
-
 .contacto-bg {
     position: relative;
     background-image: url('/img/hero-right.jpg'); /* tu imagen */

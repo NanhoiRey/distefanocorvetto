@@ -1,162 +1,151 @@
+/* Hero
+   Altura basada en viewport but robusta ante zoom:
+   - min-height (nunca height) + clamp(): la altura se acota y crece solo si el contenido lo exige
+   - 100svh (small viewport height): estable y sin cortes en móvil (fallback a 100vh)
+   - Tipografía y espaciados fluidos con clamp() para que las proporciones
+     se conserven al cambiar el nivel de zoom
+   - overflow: hidden evita desbordes horizontales */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh; /* fallback navegadores antiguos */
+  min-height: clamp(34rem, 100svh, 64rem);
+  /* Reserva espacio bajo el menú superior fijo y espaciado fluido */
+  padding-top: calc(var(--header-height) + clamp(1rem, 3vw, 2.5rem));
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+  color: var(--negro);
+  overflow: hidden;
+  z-index: 1;
+}
 
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+/* Fondo */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('/img/hero-top.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+}
 
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(250, 250, 255, 0.7);
+}
 
-:root {
-    --negro: #1c1c1cff;
-    --gris: #daddd8ff;
-    --hueso: #ecebe4ff;
-    --claro: #eef0f2ff;
-    --blanco: #fafaffff;
-  }
-  
-  /* Hero */
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  width: 100%;
+  max-width: 48ch;
+}
+
+.hero-text h1 {
+  font-family: "EB Garamond", serif;
+  font-size: clamp(2.25rem, 2.5vw + 1rem, 4rem);
+  line-height: 1.1;
+  margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.hero-text p {
+  font-size: clamp(1.05rem, 0.6vw + 0.85rem, 1.35rem);
+  line-height: 1.6;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--negro);
+  font-weight: normal;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: clamp(0.75rem, 1.5vw, 1rem);
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: clamp(0.65rem, 0.8vw + 0.4rem, 0.85rem) clamp(1.1rem, 2vw, 1.75rem);
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: clamp(0.9rem, 0.4vw + 0.75rem, 1rem);
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--negro);
+  color: var(--blanco);
+}
+.btn-primary:hover {
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+.btn-secondary {
+  background: var(--gris);
+  color: var(--negro);
+}
+.btn-secondary:hover {
+  background: var(--blanco);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
   .hero {
-    position: relative;
-    height: 100vh;
-    display: flex;
+    justify-content: flex-start;
     align-items: center;
-    justify-content: center;
-    color: var(--negro);
-    overflow: hidden;
-    z-index: 1;
+    padding-top: calc(var(--header-height) + 1rem);
+    padding-bottom: clamp(3rem, 8vh, 5rem);
   }
-  
-  /* Fondo parallax */
-  .hero::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%;
-    height: 130%; /* más alto para permitir desplazamiento */
-    background-image: url('/img/hero-top.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    transform: translateY(0);
-    z-index: -1;
-    transition: transform 0.1s ease-out;
-  }
-  
-  
-  .hero::after {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(250, 250, 255, 0.7); /* capa clara para contraste */
-  }
-  
   .hero-inner {
-    position: relative;
-    z-index: 1;
+    width: 100%;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
     display: flex;
-    justify-content:left;
-    align-items: center;
-    gap: 2rem;
-    padding: 4rem 0;
-    margin-top: 2rem;
   }
-  
+  .hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  .btn {
+    width: min(80%, 22rem);
+  }
+
   .hero-text {
     display: flex;
     flex-direction: column;
-    text-align: left;
-    padding-left: 4rem;
-    width: 100vw;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    max-width: 100%;
   }
-  
+
   .hero-text h1 {
-    font-family: "EB Garamond", serif;
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    width: 60%;
+    font-size: clamp(2rem, 4vw + 0.75rem, 2.75rem);
+    max-width: 100%;
   }
-  
+
   .hero-text p {
-    font-size: 1.25rem;
-    margin-bottom: 2rem;
-    color: var(--negro);
-    width: 48%;
-    font-weight: normal;
+    max-width: 100%;
+    text-align: center;
+    font-weight: 500;
   }
-  
-  .hero-buttons {
-    display: flex;
-    gap: 1rem;
-  }
-  
-  .btn {
-    padding: 0.75rem 1.5rem;
-    border-radius: 4px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: all 0.3s ease;
-  }
-  
-  .btn-primary {
-    background: var(--negro);
-    color: var(--blanco);
-  }
-  .btn-primary:hover {
-    background: var(--blanco);
-    color: var(--negro);
-  }
-  
-  .btn-secondary {
-    background: var(--gris);
-    color: var(--negro);
-  }
-  .btn-secondary:hover {
-    background: var(--blanco);
-  }
-  
-  
-  /* Responsive */
-  @media (max-width: 992px) {
-    .hero-inner {
-      width: 100%;
-      min-height: 100vh;
-      flex-direction: column;
-      text-align: center;
-      justify-content: center;
-      display: flex;
-      padding: 6rem 4rem;
-    }
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      flex-direction: column;
-      align-items: center;
-    }
-    .btn{
-      width: 80%;
-      font-size: 0.9rem;
-    }
-
-    .hero-text {
-      display: flex;
-      flex-direction: column;
-      text-align: center;
-      justify-content: center;
-      padding-left: 0rem;
-      width: 100%;
-    }
-    
-    .hero-text h1 {
-      font-size: 2.6rem;
-      margin-bottom: 1rem;
-      width: 100%;
-      align-items: center;
-      margin-top: 2rem;
-    }
-    
-    .hero-text p {
-      font-size: 1.25rem;
-      margin-bottom: 2rem;
-      color: var(--negro);
-      width: auto;
-      text-align: center;
-      font-weight: 500;
-    }
-
-  }
+}
