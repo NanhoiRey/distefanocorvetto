@@ -1,0 +1,6 @@
+﻿# Hostinger default page
+default.php
+
+# OS junk
+.DS_Store
+Thumbs.db
